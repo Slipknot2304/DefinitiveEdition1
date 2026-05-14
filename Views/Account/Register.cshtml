@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+@if (TempData["NewUserEmail"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Opción B: Alerta elegante con SweetAlert2
+        Swal.fire({
+        title: '¡Error Garrafal!',
+        text: 'Formato de email invalido: @TempData["NewUserEmail"]',
+        icon: 'error',
+        confirmButtonText: 'Entendido'
+        });
+    </script>
+}
+
+@if (TempData["NewUserPassword"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Opción A: Alert clásico del navegador
+        alert("¡Registro invalido! Tu Contraseña no coincide: @TempData["NewUserPassword"]");
+    </script>
+}
+
+<div class="register">
+    <div class="contenedor">
+
+        <span class="register_span">Crea una nueva cuenta</span>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+
+            <div class="registerImputs">
+                <input type="text" name="name" id="input" required />
+                <label for="name">Nombre.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="text" name="apellidos" id="input" required />
+                <label for="apellidos">Apellidos.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="email" name="email" id="input" required />
+                <label for="email">Correo electrónico.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="password" name="password" id="input" required />
+                <label for="password">Contraseña.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="password" name="ConfirmPassword" id="input" required />
+                <label for="ConfirmPassword">Confirma tu contraseña.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="text" name="nickname" id="input" required />
+                <label for="nickname">Nombre de usuario.</label>
+                <div class="underline"></div>
+            </div>
+            <button class="buttomExercise" type="submit">Register</button>
+
+        </form>
+
+        <p>Ya tienes una cuenta?<a asp-controller="Account" asp-action="Login">Inicia sesión</a>.</p>
+
+    </div>
+</div>

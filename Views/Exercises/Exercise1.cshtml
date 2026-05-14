@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Exercise1";
+}
+
+<div class="contenedor">
+    <h2>Divisibles por 7</h2>
+    <p>Programa que imprime los multiplos de 7 del 2002 al 3200</p>
+
+    <form asp-controller="Exercises" asp-action="MultplosPost" method="post">
+   
+        <button class="buttomExercise" type="submit">Generar Numeros</button>
+    </form>
+
+    <br />
+
+    <textarea rows="10" cols="50">
+    @Model?.ResultObtenido
+    </textarea>
+
+</div>

@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Exercise2";
+}
+
+<div class="contenedor">
+    <h2>Numeros factoriales</h2>
+    <p>Programa que calcula los numeros factoriales de cualquier numero</p>
+
+    <form asp-controller="Exercises" asp-action="Exercise2" method="post">
+        <label for="numero">Número:</label>
+        <input type="number" id="numero" name="numero" required>
+        <button type="submit">Calcular</button>
+    </form>
+
+    <textarea rows="10" cols="50">@Model?.ResultObtenido</textarea>
+</div>

@@ -1,0 +1,96 @@
+﻿@{
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    // También podrías usar "Controller" si necesitas diferenciar por carpetas
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="~/img/Logo.icon" />
+    <meta name="viewport" content="width=device-width, initial-sacale=1.0">
+    <link rel="stylesheet" href="~/css/Estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <title>@ViewData["Title"] - Organización de eventos</title>
+    <link href="https://vjs.zencdn.net/7.10.2/video-js.min.css" rel="stylesheet">
+    <script src="https://vjs.zencdn.net/7.10.2/video.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/video-js.min.css">
+    <script src="~/js/video.min.js"></script>
+
+</head>
+<body>
+    <!-----------------------------Header; Logo, nombre, menu----------------------------->
+        
+    <header>
+        <div class="contenedor">
+            <img class="logotipo" src="~/img/Logo.icon" alt="Farfan´s" title="Farfan´s" width="80">
+            <h1>Definitive Edition</h1>
+            <nav>   
+                <div class="container-fluid">
+                            <a asp-controller="Home" asp-action="Index"
+                               class="@(currentAction == "Index" ? "activo" : "")">Inicio</a>
+
+                            <a asp-controller="Home" asp-action="Privacy"
+                               class="@(currentAction == "Privacy" ? "activo" : "")">Privacy</a>
+
+                            <a asp-controller="Account" asp-action="Register"
+                               class="@(currentAction == "Register" ? "activo" : "")">Register</a>
+
+                            <a asp-controller="Exercises" asp-action="Exercises"
+                               class="@(currentAction == "Exercises" ? "activo" : "")">Ejercises</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div class="encabezado">
+
+    </div>
+    <!----------------------------------Contenido general---------------------------------->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+
+        <div class="menu">
+            <div class="toggle">+</div>
+
+            <ul>
+                <li style="--i:0; --clr:#1877f2;">
+                    <a href="https://www.facebook.com/armando.roldan.739ij/?locale=es_LA"><i class="fa-brands fa-facebook"></i></a>
+                </li>
+                <li style="--i:1;">
+                    <a href="https://www.instagram.com/ar.roldan1920"><i class="fa-brands fa-instagram"></i></a>
+                </li>
+                <li style="--i:2;">
+                    <a href="https://github.com/Slipknot2304"><i class="fa-brands fa-github"></i></a>
+                </li>
+                <li style="--i:3;">
+                    <a href="https://www.twitch.tv/slipknot2304"><i class="fa-brands fa-twitch"></i></a>
+                </li>
+                <li style="--i:4;">
+                    <a href="https://realms.gg/FMAhEb7fYrmbrTc"><img src="~/img/minecraft.png"/></a>
+                </li>
+                <li style="--i:5;">
+                    <a href="https://discord.gg/6cUqBqYu"><i class="fa-brands fa-discord"></i></a>
+                </li>
+                <li style="--i:6;">
+                    <a href="https://tidal.com/mike_murdock"><img src="~/img/tidal.png" /></a>
+                </li>
+            </ul>
+        </div>
+                      
+    </footer>
+    <!--Script correspondiente al reproductor de video-->
+    <script>
+        var reproductor = videojs('fm-video', {
+        fluid: true
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js"></script>
+</body>
+</html>

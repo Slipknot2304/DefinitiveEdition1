@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Exercise3";
+}
+
+<div class="contenedor">
+    <h2>Diccionario de numeros</h2>
+    <p>Programa que imprime un diccionario de una cantidad de numeros dada, multiplicados por ellos mismos</p>
+
+    <form asp-controller="Exercises" asp-action="Exercise3" method="post">
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" name="cantidad" required>
+        <button class="buttomExercise" type="submit">Dale Magazo</button>
+    </form>
+
+    <br />
+
+    <textarea rows="10" cols="50">
+    @Model?.ResultObtenido
+    </textarea>
+</div>

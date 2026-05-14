@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+@if (TempData["NewUserId"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Opción A: Alert clásico del navegador
+        // alert("¡Registro exitoso! Tu ID de usuario es: @TempData["NewUserId"]");
+
+        // Opción B: Alerta elegante con SweetAlert2
+        Swal.fire({
+        title: '¡Registro Exitoso!',
+        text: 'Tu ID de usuario para futuras consultas es: @TempData["NewUserId"]',
+        icon: 'success',
+        confirmButtonText: 'Entendido'
+        });
+    </script>
+}
+
+<div class="register">
+    <div class="contenedor">
+
+        <span class="register_span">Bienvendido</span>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+
+            <div class="registerImputs">
+                <input type="text" name="nickname" id="input" required />
+                <label for="nickname">Nombre de usuario.</label>
+                <div class="underline"></div>
+            </div>
+            <div class="registerImputs">
+                <input type="password" name="password" id="input" required />
+                <label for="password">Contraseña.</label>
+                <div class="underline"></div>
+            </div>
+            <button class="buttomExercise" type="submit">Iniciar sesión</button>
+        </form>
+
+        <p>¿No tienes una cuenta? <a asp-controller="Account" asp-action="Register">Regístrate aquí</a>.</p>
+
+    </div>
+</div>
